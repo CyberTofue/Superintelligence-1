@@ -57,12 +57,14 @@ Superintelligence 1 (`v1.1.0`, 72.9M params, 20B tokens) beats every major open 
 | :--- | :---: | :--- |
 | **GSM8K** | **18.95%** *(23.58% with 8-try voting)* | `LLaMA-1 13B` (17.8%, 178x), `Gemma 1 2B` (17.7%, 27x), `MobileLLM-R1 140M` (16.3%, 210x data), `GPT-3 175B` (15.6%, 2,400x), `Llama-2 7B` (14.6%, 96x), `LaMDA 137B` (14.3%, 1,879x), `Qwen1.5 0.5B` (12.2%, 7x), `LLaMA-1 7B` (11.0%), `SmolLM2 360M` (7.4%, 200x data), `Falcon 7B` (6.8%), `TinyLlama 1.1B` (1.4%, 150x data), `Gemma 3 270M` (1.4%, 300x data), `SmolLM2 135M` (1.4%) |
 | **MATH-500** | **4.00%** *(7.20% maj@8 · 19.00% pass@8)* | Single-try beats `Llama-2 13B` (3.9%, 178x), `LLaMA-1 13B` (3.9%), `LLaMA-1 7B` (2.9%), `Llama-2 7B` (2.5%), `PaLM 8B` (1.5%); 8-try voting also beats `GPT-3 175B` (5.2%) & `MobileLLM-R1 140M Base` (4.6%) |
-| **ARC-Challenge** | **27.30%** | `BLOOM 1.7B` (26.9%, 23x), `Pythia 1B` (26.5%, 14x), `BLOOM 1.1B` (25.7%, 15x), `Pythia 410M` (24.3%), `BLOOM 560M` (24.1%), `OPT-350M` (23.9%), `Pythia 160M` (23.3%), `OPT-125M` (22.8%), `GPT-2 124M` (22.7%), `Pythia 70M` (22.1%) |
-| **SciQ** | **79.40%** | `OPT-125M` (75.1%), `OPT-350M` (74.8%, 4.8x), `Pythia 160M` (74.1%), `Pythia 70M` (60.1%), `GPT-Neo 125M` (55.0%) |
-| **ARC-Easy** | **47.52%** | `OPT-350M` (44.0%, 4.8x), `GPT-2 124M` (43.8%), `Pythia 160M` (43.5%), `OPT-125M` (43.5%), `GPT-Neo 125M` (38.5%), `Pythia 70M` (37.4%) |
-| **WinoGrande** | **50.91%** | `BLOOM 560M` (50.4%, 7.7x), `OPT-125M` (50.3%), `GPT-Neo 125M` (49.1%), `GPT-2 124M` (48.5%) |
-| **HellaSwag** | **31.79%** | `OPT-125M` (31.3%), `GPT-2 124M` (31.1%), `Pythia 160M` (30.2%), `Pythia 70M` (27.3%) |
-| **PIQA** | **58.71%** | `Pythia 70M` (53.2%) |
+| **ARC-Challenge** | **27.30%** *(`acc_norm`; `23.12%` `acc`)* | `BLOOM 1.7B` (26.9%, 23x), `Pythia 1B` (26.5%, 14x), `BLOOM 1.1B` (25.7%, 15x), `Pythia 410M` (24.3%), `BLOOM 560M` (24.1%), `OPT-350M` (23.9%), `Pythia 160M` (23.3%), `OPT-125M` (22.8%), `GPT-2 124M` (22.7%), `Pythia 70M` (22.1%) |
+| **SciQ** | **79.40%** *(`acc`; `75.90%` `acc_norm`)* | `OPT-125M` (75.1%), `OPT-350M` (74.8%, 4.8x), `Pythia 160M` (74.1%), `Pythia 70M` (60.1%), `GPT-Neo 125M` (55.0%) |
+| **ARC-Easy** | **47.52%** *(`acc`; `43.52%` `acc_norm`)* | `OPT-350M` (44.0%, 4.8x), `GPT-2 124M` (43.8%), `Pythia 160M` (43.5%), `OPT-125M` (43.5%), `GPT-Neo 125M` (38.5%), `Pythia 70M` (37.4%) |
+| **WinoGrande** | **50.91%** *(`acc`)* | `BLOOM 560M` (50.4%, 7.7x), `OPT-125M` (50.3%), `GPT-Neo 125M` (49.1%), `GPT-2 124M` (48.5%) |
+| **HellaSwag** | **31.79%** *(`acc_norm`; `29.30%` `acc`)* | `OPT-125M` (31.3%), `GPT-2 124M` (31.1%), `Pythia 160M` (30.2%), `Pythia 70M` (27.3%) |
+| **PIQA** | **57.73%** *(`acc_norm`; `58.71%` `acc`)* | `Pythia 70M` (53.2%) |
+
+*Full `lm-eval` raw JSON (`acc`, `acc_norm`, and standard errors for every task) is published in [`benchmarks/v1.1.0_results.json`](benchmarks/v1.1.0_results.json).*
 
 ### Reproduce Benchmarks
 
