@@ -77,7 +77,7 @@ lm_eval --model hf \
 ## Architecture
 
 - 72.9M parameter deep-and-thin decoder-only transformer (20 layers, d_model 512, 8Q/2KV GQA, 2048 context)
-- Block Attention Residuals (Block AttnRes across 5 depth blocks) replacing fixed residual addition with learned depth-wise softmax attention
+- Block Attention Residuals (Block AttnRes across 5 depth blocks) enabled by default in `config.py` for new scratch runs *(note: the published `v1.1.0` Hugging Face weights were trained prior to this upgrade with standard residuals, `attn_res_blocks: 0`)*
 - Sandwich RMSNorm (pre- and post-sublayer), SwiGLU (d_ff 1408), and tied embeddings
 - Dual-base shared RoPE (theta 10k local / 100k global)
 - Grouped-query attention with QK normalization, Value Residual connections, and head-specific Gated Attention
@@ -185,3 +185,8 @@ Exports the latest completed checkpoint in Hugging Face format, ready for infere
 ## Configuration
 
 All tuning parameters live in `config.py`. Paths are relative for portability across machines.
+
+## Limitations & Dataset Licenses
+
+- **72.9M parameter scope:** Superintelligence 1 (`v1.1.0`) is a tiny research model optimized for math and science reasoning at sub-100M scale. It is not a general-purpose encyclopedia, strict JSON-schema agent, or guaranteed exact calculator; for agent/CPU use, pair arithmetic with an external calculator tool and use `Reasoning effort: medium` for math.
+- **Code/weights vs. upstream dataset licenses:** This repository and exported model weights are released under **Apache-2.0**. Training scripts stream third-party public datasets that carry their own upstream licenses (for example, `allenai/sciq` is CC-BY-NC-3.0, while `FineWeb-Edu`, `SmolTalk2`, and `Llama-Nemotron` carry their respective Hub terms). If you retrain for commercial use, review and filter upstream dataset licenses accordingly.
