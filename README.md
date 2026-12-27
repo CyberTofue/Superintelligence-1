@@ -152,15 +152,6 @@ All downloaded datasets, stream caches, manifests, and tokenizer files are store
 
 ## Serving
 
-### vLLM
-
-Install the official Superintelligence vLLM plugin (supports Superintelligence 1 through 4):
-
-```bash
-pip install git+https://github.com/CyberTofue/superintelligence-vllm.git
-vllm serve plasmova/Superintelligence-1 --trust-remote-code --dtype bfloat16
-```
-
 ### llama.cpp and Ollama
 
 Pre-quantized GGUF weights (`F16`, `Q8_0`, `Q4_K_M`) are available at [plasmova/Superintelligence-1-GGUF](https://huggingface.co/plasmova/Superintelligence-1-GGUF). Native GGUF conversion and C++ inference are supported on the [`superintelligence`](https://github.com/CyberTofue/llama.cpp/tree/superintelligence) branch of `llama.cpp`:
